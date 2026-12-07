@@ -31,4 +31,6 @@ Then open <http://localhost:8770/slides/ai4hw-demos.html>. On Windows you can al
 - `slides/vendor/three/`: three.js r170 (MIT licence, see its `LICENSE`).
 - The 3D models are built from Thorlabs' official STEP files.
 
-Built on 2026-12-07.
+## Editing
+
+This repository is the whole project: edit `slides/ai4hw-demos.html` (and the scripts and styles next to it) here, check it with the local server above, then commit and push. GitHub Pages republishes `main` within a minute.
