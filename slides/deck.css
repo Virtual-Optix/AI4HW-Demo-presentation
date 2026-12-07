@@ -64,7 +64,23 @@ main{position:relative;z-index:1}
 .docpages img:nth-of-type(2){left:18%;transform:rotate(-1.5deg)}
 .docpages img:nth-of-type(3){left:36%;transform:rotate(2deg) translateY(3%)}
 .docpages img:nth-of-type(4){left:54%;transform:rotate(5deg) translateY(7%)}
-.docpages img:hover{transform:translateY(-3%) scale(1.04);z-index:2}
+.docpages img:hover,.docpages img:focus-visible{transform:translateY(-3%) scale(1.04);z-index:2}
+.docpages img{cursor:zoom-in}
+.docpages img:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+.pageview{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:transparent;color:var(--ink);overflow:hidden;cursor:zoom-out}
+.pageview[open]{display:grid;place-items:center}
+.pageview::backdrop{background:#0b0c0ed9;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.pageview__fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.pageview__fig img{display:block;height:min(calc(100dvh - 96px),calc((100vw - 32px) * 1287 / 911));width:auto;aspect-ratio:911/1287;background:#fff;border-radius:4px;box-shadow:0 24px 80px #000c,0 0 0 1px #f6f4f826;cursor:default}
+.pageview__fig figcaption{max-width:min(60ch,calc(100vw - 32px));text-align:center;color:var(--ink-dim)}
+.pageview__x{position:fixed;top:16px;right:16px;z-index:1;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--line);border-radius:50%;background:color-mix(in srgb,var(--room-1) 88%,transparent);color:var(--ink);cursor:pointer}
+.pageview__x:hover{background:var(--room-1)}
+.pageview__x:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pageview__x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+@media (prefers-reduced-motion:no-preference){.pageview[open] .pageview__fig{animation:pageview-in .28s cubic-bezier(.2,.7,.2,1)}
+.pageview[open]::backdrop{animation:pageview-fade .28s ease-out}}
+@keyframes pageview-in{from{opacity:0;transform:scale(.94)}}
+@keyframes pageview-fade{from{opacity:0}}
 .docpages figcaption{position:absolute;left:0;right:0;bottom:-2.2em;color:var(--ink-dim)}
 .clip{margin:0;padding:0;overflow:hidden}
 .clip video{display:block;width:100%;height:auto;max-height:62vh;background:#000}
@@ -238,7 +254,10 @@ body.is-day .deck-bar,body.is-day #readout,body.is-day .deck-bar .readout{color:
 body.is-day .deck-progress{background:color-mix(in srgb,var(--day-ink) 15%,transparent)}
 body.is-day .deck-progress i{background:var(--day-ink)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-@media (pointer:coarse){.hint--pointer{display:none}}
+@media (pointer:coarse){.hint--pointer{display:none}
+.graph__ctrl input[type=range]{height:44px}
+.graph__ctrl input[type=range]::-webkit-slider-thumb{width:26px;height:26px;margin-top:-12px}
+.graph__ctrl input[type=range]::-moz-range-thumb{width:26px;height:26px}}
 @media screen and (max-width:1100px){.split{grid-template-columns:1fr;gap:clamp(20px,3vh,32px)}
 .slide--split{justify-content:flex-start;padding-top:clamp(28px,6vh,64px)}
 .deck .bench__view canvas{height:clamp(180px,30vh,360px)}
@@ -257,7 +276,7 @@ html{scroll-snap-type:y proximity}
 .slide--quiet,.slide--split,.slide--divider{justify-content:center;padding-top:72px}
 .slide--assembly{height:auto;min-height:100svh;padding-top:64px}
 .slide--graph{height:auto;min-height:100svh;justify-content:flex-start;padding-top:64px}
-.graph__view{height:clamp(240px,46svh,420px)}
+.graph__view{height:clamp(240px,46svh,420px);font-size:min(.92rem,calc((100vw - 2 * var(--pad)) / 25))}
 .assembly{height:auto;grid-template-rows:auto auto}
 .assembly__copy{overflow:visible;max-height:none}
 .assembly__acts,.assembly__parts{max-height:none;-webkit-mask-image:none;mask-image:none;padding-bottom:0;overflow:visible}
