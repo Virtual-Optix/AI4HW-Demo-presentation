@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI in hardware engineering · the demos · Alexander Heemels</title>
+<meta name="theme-color" content="#0f1012">
+<link rel="icon" href="data:,">
+<link rel="preload" href="../assets/fonts/funnel-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/optics.css">
+<link rel="stylesheet" href="deck.css">
+</head>
+<body class="deck" data-room data-wall>
+<canvas id="light" aria-hidden="true"></canvas>
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute">  <filter id="glow" filterUnits="userSpaceOnUse" x="-200" y="-200" width="1400" height="1000"><feGaussianBlur stdDeviation="5"/></filter>
+</svg>
+<p id="readout" class="readout" aria-hidden="true" hidden></p><nav class="deck-bar" aria-label="Slides">
+  <button type="button" data-go="prev" aria-label="Previous slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg></button>
+  <button type="button" data-go="next" aria-label="Next slide"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5"/></svg></button>
+  <span class="readout" data-count aria-hidden="true">01 / 08</span>
+</nav>
+<div class="deck-progress" aria-hidden="true"><i></i></div>
+<p class="sr" data-status aria-live="polite"></p>
+
+<main>
+
+  <section class="slide slide--title" id="title" data-scene="aperture" data-readout="aperture · simulated light">
+    <h1 class="display">Engineering, in the age of AI.</h1>
+    <p class="lede">The live demos from the talk: interactive slides, a 3D assembly, its manual and an alignment animation.</p>
+    <p class="byline"><strong>Alexander Heemels</strong><span class="readout">2026-12-08</span></p>
+  </section>
+
+  <section class="slide slide--divider slide--network" id="reveal" data-scene="rest" data-readout="neural network · synapses firing · simulated">
+    <div class="network" aria-hidden="true"></div>
+    <h2 class="h2">This presentation was built with AI.</h2>
+    <p class="lede">Everything you are about to see: the slides, the 3D assembly from official Thorlabs CAD, the build order and the charts. Use it as inspiration for your own slides.</p>
+  </section>
+
+  <section class="slide slide--divider slide--art" id="showcase" data-scene="rest" data-readout="">
+      <div class="fig fig--dense divart divart--showcase" aria-hidden="true">
+<svg viewBox="0 0 800 600">
+<g transform="translate(0 -8)">
+<g class="sc-v" style="--i:0">
+<path class="ln ln--dim" d="M80 34V150H372"/>
+<path class="ln ln--dim" d="M80 112H372" style="stroke-dasharray:4 6"/>
+<path class="ln" d="M80 40C176 66 268 118 366 148" style="stroke-dasharray:7 6;stroke-opacity:.5"/>
+<path class="beam sc-curve" pathLength="1" d="M80 40C138 86 206 140 366 149"/>
+<path class="ln ln--dim" d="M80 178H300"/><circle class="sc-thumb" cx="196" cy="178" r="8" style="fill:#f6f4f8"/>
+</g>
+</g>
+<g class="sc-lab" style="--i:0"><text class="t-strong" x="430" y="92">a graph that moves</text><text x="430" y="122">drag, and the curve follows</text></g>
+<path class="ln ln--dim" d="M40 200H760"/>
+<g transform="translate(-6 4)">
+<path class="beam" d="M86 345.75L358.4 243.6" style="stroke-width:2"/>
+<path class="ln ln--dim" d="M100 302L301.6 226.39999999999998" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M100 358L301.6 282.4" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M156 302L357.6 226.39999999999998" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M156 358L357.6 282.4" style="stroke-opacity:.45"/>
+<g class="sc-part" style="--dx:-34px;--dy:13px;--i:0"><path class="solid" d="M170 288l10 -4v84l-10 4Z M86 288l10 -4h84l-10 4Z" style="stroke-linejoin:round;fill:#17191c"/><path class="solid" d="M92 288h72a6 6 0 0 1 6 6v72a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-72a6 6 0 0 1 6 -6ZM153 330a25 25 0 1 0 -50 0a25 25 0 1 0 50 0Z" style="fill-rule:evenodd;stroke-linejoin:round"/><circle cx="100" cy="302" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="100" cy="358" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="156" cy="302" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="156" cy="358" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/></g>
+<g class="sc-part" style="--dx:0px;--dy:-46px;--i:1"><path class="ln ln--dim" d="M214.4 245.60000000000002V267.6" style="stroke-dasharray:3 5"/><ellipse cx="214.4" cy="297.6" rx="13" ry="27" style="fill:#46d6b0;fill-opacity:.16;stroke:#f6f4f8;stroke-opacity:.78;stroke-width:1.5"/><path d="M210.4 275.6Q204.4 297.6 210.4 319.6" style="fill:none;stroke:#c8ffe6;stroke-opacity:.6;stroke-width:1.2"/></g>
+<g class="sc-part" style="--dx:34px;--dy:-13px;--i:2"><path class="solid" d="M342.8 223.2l10 -4v84l-10 4Z M258.8 223.2l10 -4h84l-10 4Z" style="stroke-linejoin:round;fill:#17191c"/><path class="solid" d="M264.8 223.2h72a6 6 0 0 1 6 6v72a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-72a6 6 0 0 1 6 -6ZM325.8 265.2a25 25 0 1 0 -50 0a25 25 0 1 0 50 0Z" style="fill-rule:evenodd;stroke-linejoin:round"/><circle cx="272.8" cy="237.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="272.8" cy="293.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="328.8" cy="237.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="328.8" cy="293.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/></g>
+</g>
+<g class="sc-lab" style="--i:1"><text class="t-strong" x="430" y="292">a 3D assembly</text><text x="430" y="322">every part, every step</text></g>
+<path class="ln ln--dim" d="M40 400H760"/>
+<g class="sc-book">
+<path class="ln" d="M86 580.5H214Q223 580.5 226 586.5Q229 580.5 238 580.5H366" style="stroke-opacity:.26"/>
+<path class="solid" d="M86 424H214Q223 424 226 430Q229 424 238 424H366A6 6 0 0 1 372 430V570A6 6 0 0 1 366 576H238Q229 576 226 582Q223 576 214 576H86A6 6 0 0 1 80 570V430A6 6 0 0 1 86 424Z" style="stroke-linejoin:round;fill:#17191c"/>
+<path class="ln ln--dim" d="M226 430V582"/>
+<g class="sc-mini" transform="translate(63.60 348.32) scale(0.4)"><path class="beam" d="M86 345.75L358.4 243.6" style="stroke-width:2"/>
+<path class="ln ln--dim" d="M100 302L301.6 226.39999999999998" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M100 358L301.6 282.4" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M156 302L357.6 226.39999999999998" style="stroke-opacity:.45"/>
+<path class="ln ln--dim" d="M156 358L357.6 282.4" style="stroke-opacity:.45"/>
+<g><path class="solid" d="M170 288l10 -4v84l-10 4Z M86 288l10 -4h84l-10 4Z" style="stroke-linejoin:round;fill:#17191c"/><path class="solid" d="M92 288h72a6 6 0 0 1 6 6v72a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-72a6 6 0 0 1 6 -6ZM153 330a25 25 0 1 0 -50 0a25 25 0 1 0 50 0Z" style="fill-rule:evenodd;stroke-linejoin:round"/><circle cx="100" cy="302" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="100" cy="358" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="156" cy="302" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="156" cy="358" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/></g>
+<g><ellipse cx="214.4" cy="297.6" rx="13" ry="27" style="fill:#46d6b0;fill-opacity:.16;stroke:#f6f4f8;stroke-opacity:.78;stroke-width:1.5"/><path d="M210.4 275.6Q204.4 297.6 210.4 319.6" style="fill:none;stroke:#c8ffe6;stroke-opacity:.6;stroke-width:1.2"/></g>
+<g><path class="solid" d="M342.8 223.2l10 -4v84l-10 4Z M258.8 223.2l10 -4h84l-10 4Z" style="stroke-linejoin:round;fill:#17191c"/><path class="solid" d="M264.8 223.2h72a6 6 0 0 1 6 6v72a6 6 0 0 1 -6 6h-72a6 6 0 0 1 -6 -6v-72a6 6 0 0 1 6 -6ZM325.8 265.2a25 25 0 1 0 -50 0a25 25 0 1 0 50 0Z" style="fill-rule:evenodd;stroke-linejoin:round"/><circle cx="272.8" cy="237.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="272.8" cy="293.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="328.8" cy="237.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/><circle cx="328.8" cy="293.2" r="4.5" style="fill:#0f1012;stroke:#f6f4f8;stroke-opacity:.6"/></g></g>
+<text class="sc-num" x="96" y="518">1</text>
+<path class="sc-line" pathLength="1" d="M110 514h72" style="--i:0;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:4;stroke-linecap:round"/>
+<text class="sc-num" x="96" y="537">2</text>
+<path class="sc-line" pathLength="1" d="M110 533h94" style="--i:1;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:4;stroke-linecap:round"/>
+<text class="sc-num" x="96" y="556">3</text>
+<path class="sc-line" pathLength="1" d="M110 552h60" style="--i:2;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:4;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M244 440h58" style="--i:0;stroke:#f6f4f8;stroke-opacity:.8;stroke-width:5;stroke-linecap:round"/>
+<rect x="244" y="454" width="116" height="19" style="fill:#f6f4f8;fill-opacity:.1"/>
+<rect x="244" y="492" width="116" height="19" style="fill:#46d6b0;fill-opacity:.16"/>
+<path class="ln ln--dim" d="M244 454H360V549H244ZM244 473H360M244 492H360M244 511H360M244 530H360M266 454V549M334 454V549" style="stroke-width:1"/>
+<path class="sc-line" pathLength="1" d="M249 463.5h12" style="--i:3;stroke:#f6f4f8;stroke-opacity:.62;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M272 463.5h46" style="--i:3;stroke:#f6f4f8;stroke-opacity:.62;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M341 463.5h10" style="--i:3;stroke:#f6f4f8;stroke-opacity:.62;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M249 482.5h12" style="--i:4;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M272 482.5h58" style="--i:4;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M341 482.5h8" style="--i:4;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M249 501.5h12" style="--i:5;stroke:#46d6b0;stroke-opacity:.8;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M272 501.5h40" style="--i:5;stroke:#46d6b0;stroke-opacity:.8;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M341 501.5h8" style="--i:5;stroke:#46d6b0;stroke-opacity:.8;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M249 520.5h12" style="--i:6;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M272 520.5h52" style="--i:6;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M341 520.5h10" style="--i:6;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M249 539.5h12" style="--i:7;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M272 539.5h36" style="--i:7;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+<path class="sc-line" pathLength="1" d="M341 539.5h8" style="--i:7;stroke:#f6f4f8;stroke-opacity:.42;stroke-width:3;stroke-linecap:round"/>
+</g>
+<g class="sc-lab" style="--i:2"><text class="t-strong" x="430" y="492">its manual</text><text x="430" y="522">a page per step</text></g>
+</svg>
+      </div>
+    <h2 class="h2">Slides that move. Hardware it can make.</h2>
+    <p class="lede">First, how to make your slides interactive. Then what AI can already do in hardware: a 3D assembly, its manual and an alignment animation.</p>
+  </section>
+
+  <section class="slide slide--graph" id="defocus" data-scene="rest" data-readout="illustrative data · Hopkins-type approximation">
+    <div class="graphgrid">
+      <div class="graphgrid__copy">
+        <h2 class="h2">Make your graphs come to life.</h2>
+        <p class="body">An interactive graph says more than a picture of one. Drag the defocus slider: defocus costs the mid frequencies first, and the curve drops through the spec limit before the image looks soft.</p>
+      </div>
+      <figure class="graph" data-graph="line" data-param="defocus" data-param-label="defocus (waves)" data-param-min="0" data-param-max="0.8" data-param-step="0.01" data-param-value="0.4">
+        <script type="application/json">{
+          "x": {"label": "spatial frequency (cycles/mm)", "min": 0, "max": 120},
+          "y": {"label": "MTF (–)", "min": -0.2, "max": 1},
+          "series": [
+            {"name": "defocused", "labelAt": 34, "model": {"fn": "mtf", "args": {"fc": 120, "defocus": "$defocus"}, "n": 240}},
+            {"name": "diffraction limit", "labelAt": 56, "model": {"fn": "mtf", "args": {"fc": 120}}}
+          ],
+          "annotations": [{"axis": "y", "value": 0.3, "label": "spec limit"}]
+        }</script>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide--assembly" id="assembly" data-scene="rest" data-readout="3D · official Thorlabs STEP models · real-time render">
+    <div class="assembly" data-assembly="periscope" data-steps="all" data-step="18">
+      <div class="assembly__copy">
+        <h2 class="h2">Turn it. Take it apart. Put it back.</h2>
+      </div>
+      <figure class="assembly__view panel">
+        <div class="assembly__stage"><img class="assembly__poster" src="assemblies/periscope-poster-18.webp" alt="The periscope assembly: two cage plates with lenses, two right-angle mirror mounts on posts, on a breadboard." decoding="async"></div>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide--split slide--docs" id="mirror" data-scene="rest" data-readout="assembly instructions · periscope · rev A · 26 pages">
+    <div class="split">
+      <div>
+        <h2 class="h2">It writes the manual too.</h2>
+        <p class="body">From the same CAD: the parts list, the build order, a picture per step and plain-language instructions for someone without optics training. Every move is clash-checked, and the mirrors go in last.</p>
+      </div>
+      <figure class="docpages" aria-label="Four pages of the periscope assembly instructions">
+        <img src="media/periscope-doc-p1.webp" alt="Cover page: Periscope assembly instructions, with an overview render." decoding="async">
+        <img src="media/periscope-doc-p3.webp" alt="Components: the parts list with part numbers." decoding="async">
+        <img src="media/periscope-doc-p9.webp" alt="Step 4: lens O3 into its lens adapter, with the step render." decoding="async">
+        <img src="media/periscope-doc-p21.webp" alt="Step 16: mirror O2 into the mount at M2." decoding="async">
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide--split slide--video" id="shearplate" data-scene="rest" data-readout="blender · rendered animation">
+    <div class="split">
+      <div>
+        <h2 class="h2">And it animates the alignment.</h2>
+        <p class="body">Collimating a fibre output with a shearing-plate interferometer: the mounts worked out, the setup built and the knob animated in Blender, from a written procedure. When the fringes run parallel to the reference line, the beam is collimated.</p>
+      </div>
+      <link rel="stylesheet" href="clips.css">
+      <figure class="clip clip--captioned panel">
+        <video src="media/shearplate.mp4" poster="media/shearplate-poster.webp" data-captions="shearplate" muted loop playsinline preload="metadata" aria-label="Animation: a shearing plate interferometer used to collimate a fibre output; the fringes turn parallel as the lens is adjusted."></video>
+        <figcaption class="clip__text">
+          <p class="clip__ro"><span data-ro="idle">rendered in Blender</span></p>
+          <p class="clip__cap"><span class="is-on is-poster">… until the fringes run parallel to the reference line: the beam is collimated</span></p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="slide slide--day" id="contact" data-scene="ganzfeld" data-readout="">
+    <h2 class="h2">Your imagination is the limit!</h2>
+    <p class="lede">Make your slides pop, bring in your personality and use graphics which would never have been worth the time of creating. These slides will be updated as I find new, interesting ways to interact with technical information.</p>
+  </section>
+
+</main>
+<script src="../assets/optics.js"></script>
+<script src="assemblies/periscope.steps.js"></script>
+<script src="assembly.js"></script>
+<script src="graphs.js"></script>
+<script src="network.js"></script>
+<script src="media/shearplate.captions.js"></script>
+<script src="clips.js"></script>
+<script src="deck.js"></script>
+</body>
+</html>

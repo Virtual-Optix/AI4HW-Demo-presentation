@@ -1,0 +1,14 @@
+.clip.clip--captioned{display:flex;flex-direction:column;width:min(100%,calc(62vh * 16 / 9));justify-self:center}
+.clip.clip--captioned video{width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:cover;background:var(--view)}
+.clip .clip__text{display:grid;gap:clamp(6px,.9vh,12px);padding:clamp(12px,2vh,24px) clamp(16px,1.5vw,28px) clamp(14px,2.2vh,28px);border-top:1px solid var(--line);color:var(--ink-soft)}
+.clip__ro,.clip__cap{display:grid;margin:0;max-width:none}
+.clip__ro > span,.clip__cap > span{grid-area:1/1;visibility:hidden}
+.clip__ro > .is-on,.clip__cap > .is-on{visibility:visible}
+.clip__ro{font:400 var(--t-mono)/1.5 var(--f-mono);letter-spacing:.03em;color:var(--ink-dim);font-variant-numeric:tabular-nums;white-space:pre-wrap}
+.clip__cap{font:400 1rem/1.4 var(--f-text);color:var(--ink-soft);text-wrap:pretty}
+.clip__poster{display:none}
+@media print{.clip.clip--captioned{width:100%}
+.clip.clip--captioned video{display:none}
+.clip--captioned .clip__poster{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.clip__ro > span:not(.is-poster),.clip__cap > span:not(.is-poster){visibility:hidden}
+.clip__ro > span.is-poster,.clip__cap > span.is-poster{visibility:visible}}
