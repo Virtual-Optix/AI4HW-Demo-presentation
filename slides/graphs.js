@@ -328,6 +328,8 @@
     const L = this.layout();
     if (L.W < L.fs * 24 || L.H < L.fs * 14) return;
     this.L = L;
+    const size = L.W + 'x' + L.H + '@' + L.fs;   // label spots are worked out again only when the size changes
+    if (this.pinSize !== size) { this.pinSize = size; this.pins = new Map() }
     const svg = h('svg', { width: L.W, height: L.H, viewBox: `0 0 ${L.W} ${L.H}`, 'aria-hidden': 'true', focusable: 'false' });
     const old = view.querySelector('svg'); if (old) old.remove();
     view.prepend(svg);
@@ -446,12 +448,16 @@
 
   /* label placement: boxes never overlap; a clashing label steps along `dir` until it is free */
   P.place = function (parent, str, x, y, o) {
+    // a name label keeps the spot it first got at this size, so a slider redraw does not move the text around
+    const pin = !o.mono && this.pins.get(str);
+    if (pin) { x = pin.x; y = pin.y; o = { ...o, anchor: pin.anchor } }
     const L = this.L, fs = L.fs, size = o.mono ? fs : L.lab, font = o.mono ? L.mono : L.labFont;
     const w = textW(str, font), hgt = size * 1.25, dir = o.dir ?? -1;
     const box = (xx, yy) => { const a = o.anchor === 'end' ? xx - w : o.anchor === 'middle' ? xx - w / 2 : xx; return { l: a - 2, r: a + w + 2, t: yy - hgt * .8, b: yy + hgt * .25 } };
     const hit = (b) => this.rects.some((r) => b.l < r.r && b.r > r.l && b.t < r.b && b.b > r.t);
     let yy = y, b = box(x, yy), n = 0;
-    while (hit(b) && n++ < 14) { yy += dir * hgt; b = box(x, yy) }
+    if (!pin) while (hit(b) && n++ < 14) { yy += dir * hgt; b = box(x, yy) }
+    if (!o.mono && !pin) this.pins.set(str, { x, y: yy, anchor: o.anchor || 'start' });
     this.rects.push(b);
     const t = h('text', { x, y: yy, 'text-anchor': o.anchor || 'start', class: o.mono ? 'g-readout' : 'g-lab', fill: o.fill || null, 'font-size': size }, parent);
     t.textContent = str;
@@ -626,7 +632,11 @@
     });
 
     const dense = [];
-    this.series.forEach((d) => {
+    // the first layout at a size fixes where the labels go, so they must stay clear of the curves over the
+    // slider's whole range, not only where the slider is now
+    const pr = this.cfg.param, sweep = usesParam && pr && !this.pins.size ? Array.from({ length: 9 }, (_, i) => ({ ...this.params, [pr.name]: (pr.min ?? 0) + ((pr.max ?? 1) - (pr.min ?? 0)) * i / 8 })) : [];
+    const curves = this.series.concat(...sweep.map((ps) => gen(ps).map((pts, k) => ({ ...this.series[k], pts: pts.filter((p) => finite(p.x)).sort((a, b) => a.x - b.x) }))));
+    curves.forEach((d) => {
       let prev = null;
       d.pts.forEach((p) => {
         if (!finite(p.x) || !finite(p.y) || (xlog && p.x <= 0) || (ylog && p.y <= 0)) { prev = null; return }
@@ -663,7 +673,10 @@
       if (colEnd) { const p = valid[valid.length - 1]; ends.push({ d, txt, x: sx(p.x) + fs * .8, y: sy(p.y) }); return }
       const p = d.s.labelAt === 'peak' ? valid.reduce((a, b) => (b.y > a.y ? b : a))
         : typeof d.s.labelAt === 'number' ? valid.reduce((a, b) => (Math.abs(b.x - d.s.labelAt) < Math.abs(a.x - d.s.labelAt) ? b : a)) : valid[valid.length - 1];
-      spots.push({ d, txt, px: sx(p.x), py: sy(p.y), w: textW(txt, L.labFont) });
+      // the same point on the curve at every slider value is a place the label may sit too
+      const at = [[sx(p.x), sy(p.y)]];
+      curves.forEach((c) => { if (c.i !== d.i || c === d) return; const q = c.pts.reduce((a, b) => (Math.abs(b.x - p.x) < Math.abs(a.x - p.x) ? b : a), c.pts[0]); if (q && finite(q.y)) at.push([sx(q.x), sy(q.y)]) });
+      spots.push({ d, txt, at, w: textW(txt, L.labFont) });
     });
     const outs = ends.sort((a, b) => a.y - b.y), gap = L.lab * 1.5, lo = F.y0 + L.lab * .4, hi = F.y1 - L.lab * .5;
     // spread the end labels apart about where they want to be, keeping the whole stack inside the plot's height
@@ -674,14 +687,15 @@
       if (!moved) break;
     }
     ends.forEach((e) => {
+      const pin = this.pins.get(e.txt); if (pin) e.y = pin.y; else this.pins.set(e.txt, { x: e.x, y: e.y, anchor: 'start' });
       const b = { l: e.x - 2, r: e.x + textW(e.txt, L.labFont) + 2, t: e.y - L.lab * .55, b: e.y + L.lab * .6 };
       this.rects.push(b);
       const t = h('text', { x: e.x, y: e.y + L.lab * .35, 'font-size': L.lab, class: 'g-lab', fill: e.d.color }, F.labels); t.textContent = e.txt;
     });
     spots.forEach((e) => {
-      const g = fs * .9, cands = [
-        [e.px + g, e.py + fs * 1.9, false], [e.px + g, e.py - fs * 1.1, false], [e.px - g, e.py + fs * 1.9, true], [e.px - g, e.py - fs * 1.1, true],
-        [e.px + g, e.py + L.lab * .35, false], [e.px - g, e.py + L.lab * .35, true], [e.px, e.py - fs * 1.8, 'm'], [e.px, e.py + fs * 2.6, 'm']];
+      const g = fs * .9, cands = e.at.flatMap(([px, py]) => [
+        [px + g, py + fs * 1.9, false], [px + g, py - fs * 1.1, false], [px - g, py + fs * 1.9, true], [px - g, py - fs * 1.1, true],
+        [px + g, py + L.lab * .35, false], [px - g, py + L.lab * .35, true], [px, py - fs * 1.8, 'm'], [px, py + fs * 2.6, 'm']]);
       let best = null;
       cands.forEach((c) => { const w = e.w, x0 = c[2] === 'm' ? c[0] - w / 2 : c[2] ? c[0] - w : c[0]; const sc = crossings(x0, c[1], w, false); if (!best || sc < best.sc) best = { sc, c } });
       this.place(F.labels, e.txt, best.c[0], best.c[1], { fill: e.d.color, anchor: best.c[2] === 'm' ? 'middle' : best.c[2] ? 'end' : 'start', dir: 0 });
